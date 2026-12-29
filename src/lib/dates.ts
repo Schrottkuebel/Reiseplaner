@@ -28,3 +28,8 @@ export function formatDateRange(start: string, end: string): string {
 export function countDays(start: string, end: string): number {
   return (toDate(end).getTime() - toDate(start).getTime()) / 86_400_000 + 1
 }
+
+export function formatDays(start: string, end: string): string {
+  const days = countDays(start, end)
+  return days === 1 ? '1 Tag' : `${days} Tage`
+}

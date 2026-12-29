@@ -6,6 +6,9 @@
   --muted: #51666c;
   --accent: #11636e;
   --line: #d6e0e2;
+  --field-line: #7b8f95;
+  --on-accent: #ffffff;
+  --danger: #a8321f;
 
   --sky: #cfe3e6;
   --sun: #f7c873;
@@ -27,6 +30,9 @@
     --muted: #9db1b6;
     --accent: #7fcbd4;
     --line: #2a3c42;
+    --field-line: #6d8389;
+    --on-accent: #0d1719;
+    --danger: #ffa08f;
 
     --sky: #21404a;
     --sun: #ecc27a;
@@ -109,6 +115,12 @@ h1 {
   padding: 1rem 1.25rem 1.25rem;
 }
 
+.trip-card h2,
+.trip-card p,
+.trip dd {
+  overflow-wrap: anywhere;
+}
+
 .trip-card h2 {
   font-size: 1.3rem;
   line-height: 1.25;
@@ -189,6 +201,8 @@ h1 {
 
 .lead {
   margin-top: 0.6rem;
+  white-space: pre-line;
+  overflow-wrap: break-word;
   font-size: 1.1rem;
   color: var(--muted);
 }
@@ -212,6 +226,135 @@ h1 {
 
 .trip dd {
   text-align: right;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--field-line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.danger {
+  color: var(--danger);
+}
+
+.button:active {
+  border-color: var(--text);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.notice {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.trip .notice {
+  margin: 1.25rem 0 0;
+}
+
+.notice .actions {
+  margin-top: 0.5rem;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.narrow {
+  max-width: 30rem;
+  margin: 0 auto;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+/* Schrift nicht unter 16 Pixel, sonst zoomt das iPhone beim Antippen hinein. */
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid] {
+  border-color: var(--danger);
+}
+
+.field-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 26rem) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 :focus-visible {

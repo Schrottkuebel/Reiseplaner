@@ -1,7 +1,9 @@
-import type { Trip } from '../data/trips'
-
-/** Gezeichnetes Titelbild. Farben kommen aus styles.css (hell und dunkel). */
-export function TripCover({ cover }: { cover: Trip['cover'] }) {
+/**
+ * Gezeichnetes Titelbild. Farben kommen aus styles.css (hell und dunkel).
+ * Das Motiv ergibt sich aus der Kennung und bleibt so für jede Reise gleich.
+ */
+export function TripCover({ tripId }: { tripId: string }) {
+  const cover = tripId.charCodeAt(0) % 2 === 0 ? 'berge' : 'kueste'
   return (
     <svg
       className={`cover cover-${cover}`}
