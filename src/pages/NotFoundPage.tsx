@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { BackLink } from '../components/BackLink'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function NotFoundPage() {
@@ -10,9 +10,7 @@ export function NotFoundPage() {
         <h1>Seite nicht gefunden</h1>
         <p>Diese Adresse gibt es im Reiseplaner nicht.</p>
       </header>
-      <Link className="back" to="/">
-        <span aria-hidden="true">‹</span> Meine Reisen
-      </Link>
+      <BackLink />
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { countDays, formatDateRange } from './dates'
+import { countDays, formatDateRange, formatDays } from './dates'
 
 test.each([
   ['2027-06-12', '2027-06-12', '12. Juni 2027'],
@@ -13,4 +13,9 @@ test.each([
 test('zählt An- und Abreisetag mit, auch über die Zeitumstellung', () => {
   expect(countDays('2027-06-12', '2027-06-12')).toBe(1)
   expect(countDays('2027-03-27', '2027-03-29')).toBe(3)
+})
+
+test('schreibt Einzahl und Mehrzahl richtig', () => {
+  expect(formatDays('2027-06-12', '2027-06-12')).toBe('1 Tag')
+  expect(formatDays('2027-06-12', '2027-06-13')).toBe('2 Tage')
 })
