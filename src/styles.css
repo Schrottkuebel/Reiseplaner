@@ -1,0 +1,237 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eef3f4;
+  --surface: #ffffff;
+  --text: #12262b;
+  --muted: #51666c;
+  --accent: #11636e;
+  --line: #d6e0e2;
+
+  --sky: #cfe3e6;
+  --sun: #f7c873;
+  --far: #9dbfc5;
+  --mid: #5e939c;
+  --near: #1f5d66;
+  --sand: #e6cfa3;
+
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1719;
+    --surface: #17252a;
+    --text: #e8f0f1;
+    --muted: #9db1b6;
+    --accent: #7fcbd4;
+    --line: #2a3c42;
+
+    --sky: #21404a;
+    --sun: #ecc27a;
+    --far: #346069;
+    --mid: #28505a;
+    --near: #163740;
+    --sand: #8d7b58;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.6rem + 2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Abstände berücksichtigen Kamera-Aussparung und Home-Balken des iPhones. */
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 2rem) calc(env(safe-area-inset-right) + 1.25rem)
+    calc(env(safe-area-inset-bottom) + 2.5rem) calc(env(safe-area-inset-left) + 1.25rem);
+}
+
+.page-header {
+  margin-bottom: 1.75rem;
+}
+
+.page-header p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.trip-list {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.trip-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trip-card:active {
+  border-color: var(--accent);
+}
+
+.trip-card-text {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.trip-card h2 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.trip-card p {
+  color: var(--muted);
+}
+
+.trip-card .trip-dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.75rem;
+  color: var(--text);
+}
+
+.trip-dates span {
+  color: var(--muted);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}
+
+.sky {
+  fill: var(--sky);
+}
+.sun {
+  fill: var(--sun);
+}
+.far {
+  fill: var(--far);
+}
+.mid {
+  fill: var(--mid);
+}
+.near {
+  fill: var(--near);
+}
+.cover-kueste .near {
+  fill: var(--sand);
+}
+.wave {
+  fill: none;
+  stroke: var(--sky);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back span {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.trip {
+  max-width: 42rem;
+  margin: -0.75rem auto 0;
+}
+
+.trip .cover {
+  margin: 0.5rem 0 1.5rem;
+  border-radius: 1.25rem;
+}
+
+.lead {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.trip dl {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.trip dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.trip dt {
+  color: var(--muted);
+}
+
+.trip dd {
+  text-align: right;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .trip-card:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* iPad: zwei Karten nebeneinander */
+@media (min-width: 44rem) {
+  .page {
+    padding-top: calc(env(safe-area-inset-top) + 3.5rem);
+  }
+  .trip-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}

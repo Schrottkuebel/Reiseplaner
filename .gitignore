@@ -1,0 +1,12 @@
+node_modules
+dist
+*.local
+*.log
+.DS_Store
+
+# Geheimnisse gehören nie ins (öffentliche) Repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
